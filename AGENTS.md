@@ -36,3 +36,10 @@ When making comments, you **MUST ALWAYS** follow these rules:
   - code suggestion: the suggested implementation for the commented area;
   - why the suggestion differs: the list of the improvements gained with the suggested code;
 - do not quote, link to, or name this file or the skills used to produce the review in code review comments;
+
+## During Dependabot management
+When I ask you to merge any PR made by dependabot, you **MUST ALWAYS** follow this workflow:
+- when it upgrades a major dependency:
+  - you check for the changelog of the upgraded lib, to be sure that to not missing any upgrade that must be done on the code. If any change is needed, apply it;
+- when the CI is green, you can merge it;
+- when there is a conflict, use the `dependabot` skill to handle it.
