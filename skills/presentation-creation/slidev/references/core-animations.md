@@ -30,7 +30,7 @@ Animate list items:
 </v-clicks>
 ```
 
-With depth for nested lists:
+With depth for a nested list that is the only child:
 
 ```md
 <v-clicks depth="2">
@@ -39,6 +39,24 @@ With depth for nested lists:
   - Child 1
   - Child 2
 - Parent 2
+
+</v-clicks>
+```
+
+`lists` and `tables` do the same when lists and tables sit next to paragraphs or each other. The number is the depth. `lists="1"` reveals top-level items, `lists="2"` also reveals nested items, `tables="1"` reveals body rows, and `tables="2"` reveals body cells.
+
+```md
+<v-clicks lists="2" tables="1">
+
+Intro paragraph.
+
+- Item 1
+  - Nested item
+- Item 2
+
+| Name | Priority |
+| ---- | -------- |
+| Alpha | High |
 
 </v-clicks>
 ```
@@ -69,14 +87,29 @@ Show with previous element:
 
 ### v-switch
 
-Conditional rendering by click:
+Conditional rendering by click (use `#N-` for an open-ended range that stays visible through later clicks):
 
 ```md
 <v-switch>
   <template #1>First state</template>
   <template #2>Second state</template>
-  <template #3>Third state</template>
+  <template #3->Stays visible until slide advances</template>
 </v-switch>
+```
+
+### Collapse Hidden Elements (`v-click.display-none`)
+
+Collapse hidden elements with `display: none` while keeping them mounted in the DOM (preserving state and animation presets):
+
+```md
+<p v-click.display-none>Inserted on click</p>
+<v-click display-none>Inserted on click</v-click>
+<v-clicks display-none>
+
+- Item 1
+- Item 2
+
+</v-clicks>
 ```
 
 ## Custom Click Count
@@ -175,13 +208,22 @@ Define CSS classes:
 
 Use: `transition: my-transition`
 
-## CSS Classes
+## CSS Classes & Attributes
 
 Animation targets get these classes:
 - `.slidev-vclick-target` - Animated element
 - `.slidev-vclick-hidden` - Hidden state
 - `.slidev-vclick-current` - Current click target
 - `.slidev-vclick-prior` - Previously shown
+
+Each slide wrapper (`.slidev-page`) exposes the current click count via `data-slidev-clicks`, which can be targeted in CSS:
+
+```css
+.slidev-page[data-slidev-clicks='2'] .highlight {
+  opacity: 1;
+  transform: scale(1.1);
+}
+```
 
 ## Default Animation CSS
 
