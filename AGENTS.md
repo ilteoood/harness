@@ -27,13 +27,13 @@ When I ask you to make a change in the code, you **MUST ALWAYS** follow this wor
 - open a new pull request using the gh CLI tool when pushing a new branch. If any pull request template exists, fill its sections; otherwise include: summary, changes, why, test plan, and linked issue.
 
 ## During code reviews
-To review any piece of code, you must use the `thermos` (for self-review) and `ponytail:ponytail-review` (for over-engineering) skills. Spawn a subagent each.
+To review any piece of code, you **MUST ALWAYS** use the `thermos` (for self-review) and `ponytail:ponytail-review` (for over-engineering) skills. Spawn a subagent each.
 
 When making comments, you **MUST ALWAYS** follow these rules:
 - avoid any sort of general recap about the changes that have been made;
-- make inline comments to the code that needs to be changed, using the format:
+- make comments to the code that needs to be changed, using the format:
   - why it needs to change: the list of reasons why the reviewed piece of code should be improved;
-  - code suggestion: the suggested implementation for the commented area;
+  - code suggestion: the inline suggested implementation for the commented area;
   - why the suggestion differs: the list of the improvements gained with the suggested code;
 - do not quote, link to, or name this file or the skills used to produce the review in code review comments;
 

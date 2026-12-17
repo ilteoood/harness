@@ -51,6 +51,8 @@ pi install npm:pi-free
 pi install git:github.com/ilteoood/pi-router-restarter
 pi install npm:@thinkscape/pi-thermos
 pi install git:github.com/jgrumboe/pi-github-copilot-auto
+pi install npm:pi-context-view
+pi install npm:pi-agents-autoload
 
 /root/.pi/agent/npm/node_modules/@thinkscape/pi-thermos/bin/pi-thermos.js install-agents --scope user --provider auto
 
@@ -58,11 +60,11 @@ npx impeccable install --providers=pi --scope=global --global
 
 pi update --all
 
-#gh release download --pattern "*aarch64-linux*" -O /tmp/tokensave.tar.gz -R aovestdipaperino/tokensave
-#tar -xzf /tmp/tokensave.tar.gz -C /usr/local/bin
-#rm /tmp/tokensave.tar.gz
-#chmod +x /usr/local/bin/tokensave
-#tokensave install --agent pi --git-hook global
+gh release download --pattern "*aarch64-linux*" -O /tmp/tokensave.tar.gz -R aovestdipaperino/tokensave
+tar -xzf /tmp/tokensave.tar.gz -C /usr/local/bin
+rm /tmp/tokensave.tar.gz
+chmod +x /usr/local/bin/tokensave
+tokensave install --agent pi --git-hook global
 
 git config --global user.email "matteopietro.dazzi@gmail.com"
 git config --global user.name "Matteo Pietro Dazzi"
@@ -72,5 +74,6 @@ paseo plugin add ilteoood/opencode-zen-usage
 paseo plugin add emosenkis/agent-keep-awake
 paseo plugin add ilteoood/paseo-sidebar-view
 paseo plugin add ilteoood/paseo-pi-actions
+paseo plugin add emosenkis/paseo-plugins:plugins/agent-keep-awake
 paseo plugin update --all --yes
 paseo daemon run
