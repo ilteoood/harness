@@ -1,0 +1,8 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/skills/presentation-creation/drawio/scripts"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
