@@ -20,6 +20,7 @@ Skills are grouped by the category of project they apply to:
 - `nodejs-development/` - Skills specific to Node.js backends (Fastify, npm).
 - `mobile-development/` - Skills specific to React Native mobile apps.
 - `presentation-creation/` - Skills specific to building slides and presentations.
+- `paseo/` - Skills for operating Paseo and orchestrating agents through it.
 
 Each skill is a directory containing a `SKILL.md` file with YAML frontmatter:
 - `name`: Unique identifier (lowercase, hyphens)
@@ -126,6 +127,17 @@ From [github/awesome-copilot](https://github.com/github/awesome-copilot):
 From [slidevjs/slidev](https://github.com/slidevjs/slidev):
 
 - `slidev/` - Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.
+
+### `paseo/`
+
+From [getpaseo/paseo](https://github.com/getpaseo/paseo):
+
+- `paseo/` - Paseo reference for managing hosts, projects, workspaces, workspace scripts, agents, schedules, and heartbeats.
+- `paseo-advisor/` - Spin up a single agent as an advisor — second opinion on the current task. Use when the user says "advisor", "second opinion", "what does X think", or wants an outside take without delegating the work itself.
+- `paseo-committee/` - Form a committee of two high-reasoning agents to step back, do root cause analysis, and produce a plan. Use when stuck, looping, tunnel-visioning, or facing a hard planning problem.
+- `paseo-handoff/` - Hand off the current task to another agent with full context. Use when the user says "handoff", "hand off", "hand this to", or wants to pass work to another agent.
+- `paseo-help/` - Answer questions about the Paseo product and app, including setup, configuration, connectivity, providers, workspaces, updates, logs, and troubleshooting. Use when a user inside Paseo asks how Paseo works, how to configure it, or why something is broken; use the paseo skill instead to operate agents and workspaces through MCP or the CLI.
+- `paseo-plugin/` - Build and manage trusted Paseo plugins. Use when the user asks to create, edit, install, reload, enable, disable, remove, publish, or troubleshoot a Paseo plugin, or to add a plugin contribution such as a screen, sidebar item, sidebar view, workspace row badge, workspace, agent, or file panel, Command Center item, slash command, header button, composer pill, composer control, attachment source, New workspace field, settings screen, theme, timeline item, lifecycle hook, system prompt instructions, agent tools, MCP servers, agent provider, usage source, worktree manager, plugin RPC or subscription, or Paseo SDK calls from plugin code.
 
 ## Harness Configuration
 
