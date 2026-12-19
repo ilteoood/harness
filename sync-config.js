@@ -27,6 +27,7 @@ export default [
     branch: 'main',
     skills: [
       { name: 'grill-me', path: 'skills/productivity/grill-me', category: 'plan' },
+      { name: 'writing-for-agents', path: 'skills/productivity/writing-for-agents', category: 'plan' },
       { name: 'grill-with-docs', path: 'skills/engineering/grill-with-docs', category: 'plan' },
       { name: 'grilling', path: 'skills/productivity/grilling', category: 'plan' },
       { name: 'domain-modeling', path: 'skills/engineering/domain-modeling', category: 'plan' },

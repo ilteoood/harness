@@ -72,6 +72,7 @@ From [mattpocock/skills](https://github.com/mattpocock/skills):
 - `research/` - Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 - `to-spec/` - Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.
 - `to-tickets/` - Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+- `writing-for-agents/` - Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, or a doc reached by a pointer. Use when creating or editing skills or modifying `AGENTS.md` or `CLAUDE.md`.
 
 ### `development/`
 
