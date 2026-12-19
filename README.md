@@ -48,6 +48,7 @@ From [github/gh-stack](https://github.com/github/gh-stack):
 Manually added:
 
 - `localhost-run/` - Expose local HTTP, HTTPS, and TLS applications to the public internet via [localhost.run](https://localhost.run) SSH tunnels. Covers the basic `ssh -R` command, HTTP tunnel mode with auto-HTTPS and proxy headers, TLS passthrough for non-HTTP protocols, Custom Domain setup with DNS records, the Forever Free Tier restrictions, tunneling WordPress / web frameworks / SSH, and troubleshooting connection issues.
+- `repo-init/` - Configure a GitHub owner's repositories with Dependabot, Dependabot auto-merge, and branch auto-deletion.
 
 ### `plan/`
 
