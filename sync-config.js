@@ -93,4 +93,16 @@ export default [
       { name: 'gh-stack', category: 'core' },
     ],
   },
+  {
+    repo: 'getpaseo/paseo',
+    branch: 'main',
+    skills: [
+      { name: 'paseo', category: 'paseo' },
+      { name: 'paseo-advisor', category: 'paseo' },
+      { name: 'paseo-committee', category: 'paseo' },
+      { name: 'paseo-handoff', category: 'paseo' },
+      { name: 'paseo-help', category: 'paseo' },
+      { name: 'paseo-plugin', category: 'paseo' },
+    ],
+  },
 ];
