@@ -1,10 +1,9 @@
 ---
 name: repo-init
 description: >-
-  Initialize GitHub repositories with Dependabot, Dependabot auto-merge, branch auto-delete,
-  and an OSS status report. Use when asked to configure Dependabot across all repositories,
-  set up auto-merge for Dependabot pull requests, enable automatic branch deletion, audit
-  open source repositories, or generate OSS_STATUS.md.
+  Initialize GitHub repositories with Dependabot, Dependabot auto-merge, and branch auto-delete.
+  Use when asked to configure Dependabot across all repositories, set up auto-merge for Dependabot
+  pull requests, enable automatic branch deletion, or audit open source repositories.
 ---
 
 # Repo Init
@@ -15,7 +14,6 @@ Initialize a GitHub owner's repositories with dependency automation and reposito
 
 - Bulk onboarding or auditing every non-fork, non-archived repository under a GitHub owner.
 - Setting up Dependabot, Dependabot auto-merge, or automatic branch deletion for one repository.
-- Producing an `OSS_STATUS.md` report of configuration changes and pull requests to approve.
 - Not for reviewing or merging existing Dependabot pull requests; use the `dependabot` skill for that.
 
 ## Procedure
@@ -26,9 +24,8 @@ Ask the user with the question tool only for decisions the request does not sett
 
 - Owner or repository scope. Default to every non-fork, non-archived repository the token can access; exclude forks and archived repositories unless asked.
 - Token source and secret name. Default secret name `AUTO_MERGE_TOKEN`, but get the token file path from the user. Never guess or print the token value.
-- Auto-merge policy for repositories without a pull-request CI test workflow. Default: skip them and list them in the report.
+- Auto-merge policy for repositories without a pull-request CI test workflow. Default: skip them.
 - Auto-merge level and merge method. Default `target: minor` and `merge-method: merge`.
-- Report path. Default `OSS_STATUS.md` in the current working directory.
 
 **Done when:** every policy choice is recorded and no secret has been echoed.
 
@@ -126,7 +123,7 @@ Choose the primary pull-request test workflow, collect every required test job n
           merge-method: merge
 ```
 
-Replace the `needs` list with the actual test jobs from that workflow. Skip repositories that already have an `automerge` job or have no safe PR CI gate, and list skipped repositories in the report.
+Replace the `needs` list with the actual test jobs from that workflow. Skip repositories that already have an `automerge` job or have no safe PR CI gate.
 
 **Done when:** every eligible workflow contains one valid `automerge` job whose `needs` reference existing jobs, or the repository is recorded as skipped.
 
@@ -144,22 +141,20 @@ Include `## Summary`, `## Changes`, `## Why`, and `## Test Plan` in the pull-req
 
 **Done when:** every repository with changes has one pull request and its URL is recorded.
 
-### 7. Validate and write the report
+### 7. Validate changes
 
 1. Fetch every changed file from its branch and parse it as YAML.
 2. Assert Dependabot files have `updates`, auto-merge jobs exist, and every `needs` target is a real job in the same workflow.
 3. Re-check repository settings, secret presence, and open pull-request URLs against the GitHub API.
-4. Confirm the token value does not appear in the report, commits, or logs.
-5. Write `OSS_STATUS.md` with the date, a summary table (settings, secret, Dependabot additions, auto-merge additions, open pull requests), a table of pull requests with repository/link/change kind, skipped auto-merge repositories with the reason, repositories with no supported ecosystem, and already-configured repositories.
-6. If the report is refreshed after pull requests are merged or repositories archived, update the open pull-request count and table and add an archived-repositories section.
+4. Confirm the token value does not appear in commits or logs.
 
-**Done when:** YAML validation passes, the report counts match the API checks, and the report contains no secrets.
+**Done when:** YAML validation passes and the API checks match.
 
 ## Pitfalls
 
 - Repositories without a safe PR CI test workflow must not receive auto-merge; merging before tests finish is the main risk.
 - Do not use a deploy or publish job as `needs`; wait on the test jobs that gate it.
-- Existing `.github/dependabot.yml` files and existing `automerge` jobs are user configuration: skip and report them, never overwrite.
+- Existing `.github/dependabot.yml` files and existing `automerge` jobs are user configuration: skip them, never overwrite.
 - A `pull_request` workflow with path filters may not run on a setup pull request that only touches `.github`; future Dependabot pull requests touch manifests and should trigger it.
 - `AUTO_MERGE_TOKEN` needs Contents write and Pull requests write access across the target repositories. Lack of that permission makes auto-merge fail silently from the setup perspective.
 - `target: minor` never auto-merges major updates. Confirm if the user expects a different policy.
@@ -171,5 +166,3 @@ Include `## Summary`, `## Changes`, `## Why`, and `## Test Plan` in the pull-req
 - Every modified workflow and Dependabot file parses as YAML and passes the assertions from step 7.
 - `gh api /repos/OWNER/REPO --jq '{allow_auto_merge,delete_branch_on_merge}'` returns both as `true`.
 - `gh secret list --repo OWNER/REPO` shows `AUTO_MERGE_TOKEN`.
-- Every opened setup pull request appears in `OSS_STATUS.md` with its repository and change kind.
-- The report lists every skipped repository with its reason and contains no token value.
