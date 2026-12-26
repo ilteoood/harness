@@ -50,15 +50,16 @@ Enable both settings on every selected repository that lacks them:
 }
 ```
 
-Patch with `gh api -X PATCH /repos/OWNER/REPO --input -`. For every repository missing `AUTO_MERGE_TOKEN`, run:
+Patch with `gh api -X PATCH /repos/OWNER/REPO --input -`. For every repository missing `AUTO_MERGE_TOKEN`, set it for both Actions and Dependabot because workflows triggered by Dependabot pull requests read Dependabot secrets:
 
 ```bash
-gh secret set AUTO_MERGE_TOKEN --repo OWNER/REPO --body "$(cat TOKEN_FILE)"
+gh secret set AUTO_MERGE_TOKEN --repo OWNER/REPO --app actions --body "$(cat TOKEN_FILE)"
+gh secret set AUTO_MERGE_TOKEN --repo OWNER/REPO --app dependabot --body "$(cat TOKEN_FILE)"
 ```
 
-If token write access is uncertain, prove it once by creating and deleting a temporary ref on one repository before the bulk run. Verify with `gh secret list` and the repository settings endpoint; never print the token.
+If token write access is uncertain, prove it once by creating and deleting a temporary ref on one repository before the bulk run. Verify with `gh secret list --app actions` and `gh secret list --app dependabot` plus the repository settings endpoint; never print the token.
 
-**Done when:** settings read back as enabled and the secret is listed on every selected repository.
+**Done when:** settings read back as enabled and the secret is listed for both Actions and Dependabot on every selected repository.
 
 ### 4. Generate Dependabot configuration
 
@@ -157,6 +158,7 @@ Include `## Summary`, `## Changes`, `## Why`, and `## Test Plan` in the pull-req
 - Existing `.github/dependabot.yml` files and existing `automerge` jobs are user configuration: skip them, never overwrite.
 - A `pull_request` workflow with path filters may not run on a setup pull request that only touches `.github`; future Dependabot pull requests touch manifests and should trigger it.
 - `AUTO_MERGE_TOKEN` needs Contents write and Pull requests write access across the target repositories. Lack of that permission makes auto-merge fail silently from the setup perspective.
+- Dependabot-triggered workflows cannot read Actions secrets; set `AUTO_MERGE_TOKEN` with both `--app actions` and `--app dependabot`.
 - `target: minor` never auto-merges major updates. Confirm if the user expects a different policy.
 - Nested monorepos need one Dependabot entry per ecosystem and package directory; a missing nested directory leaves its dependencies unmanaged.
 - Do not create pull requests for repositories with no supported ecosystem just to satisfy a count.
@@ -165,4 +167,4 @@ Include `## Summary`, `## Changes`, `## Why`, and `## Test Plan` in the pull-req
 
 - Every modified workflow and Dependabot file parses as YAML and passes the assertions from step 7.
 - `gh api /repos/OWNER/REPO --jq '{allow_auto_merge,delete_branch_on_merge}'` returns both as `true`.
-- `gh secret list --repo OWNER/REPO` shows `AUTO_MERGE_TOKEN`.
+- `gh secret list --repo OWNER/REPO --app actions` and `gh secret list --repo OWNER/REPO --app dependabot` both show `AUTO_MERGE_TOKEN`.
