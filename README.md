@@ -81,6 +81,7 @@ From [mattpocock/skills](https://github.com/mattpocock/skills):
 
 - `implement/` - Implement a piece of work based on a spec or set of tickets.
 - `implement-spec/` - Implement the result of /to-spec and /to-tickets in code.
+
 ### `web-development/`
 
 From [anthropics/skills](https://github.com/anthropics/skills):
@@ -93,7 +94,7 @@ From [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills):
 
 Manually added:
 
-- `react-frontend-development/` - Domain-specific best practices for building React Single Page Applications with TypeScript. Covers feature-based architecture, component and hook placement, TypeScript type safety, functional component patterns, performance optimisation, CSS Modules styling, routing with centralised route constants, data fetching with TanStack React Query, internationalization, accessibility, environment variable validation, and unit testing with Vitest + React Testing Library.
+- `react-frontend-development/` - Domain-specific best practices for building React Single Page Applications with TypeScript. Covers feature-based architecture, component and hook placement, TypeScript type safety, functional component patterns, performance optimisation, CSS Modules styling, routing with centralised route constants, data fetching with TanStack React Query, internationalization, accessibility, environment variable validation, unit testing with Vitest + React Testing Library, and the pre-commit quality workflow (lint, typecheck, test, snapshots, conventional commits).
 
 ### `nodejs-development/`
 
