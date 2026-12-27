@@ -44,7 +44,7 @@ pi install npm:pi-simplify
 pi install npm:@dietrichgebert/ponytail
 pi install npm:pi-hashline-edit-pro
 pi install npm:pi-btw
-pi install npm:pi-keep-going
+pi install git:github.com/ilteoood/pi-keep-going
 pi install npm:opencode-zen-oauth
 pi install npm:billion-context
 pi install npm:pi-free
@@ -53,6 +53,7 @@ pi install npm:@thinkscape/pi-thermos
 pi install git:github.com/jgrumboe/pi-github-copilot-auto
 pi install npm:pi-context-view
 pi install npm:pi-agents-autoload
+pi install npm:@tmustier/pi-usage-extension
 
 /root/.pi/agent/npm/node_modules/@thinkscape/pi-thermos/bin/pi-thermos.js install-agents --scope user --provider auto
 
