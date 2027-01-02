@@ -9,7 +9,7 @@ Skills for AI agents following the [skills.sh](https://skills.sh) format, togeth
 - `pi-agent.sh` - The same provisioning for the pi coding agent, plus the pi extensions used day to day.
 - `sync-config.js` - The upstream repository each skill comes from, with its target category.
 - `sync-skills.js` - Downloads every skill declared in `sync-config.js` into `skills/<category>/<name>`.
-- `AGENTS.md`, `CLAUDE.md` - The house rules agents must follow when changing code in any repository.
+- `AGENTS.md` - The house rules agents must follow when changing code in any repository.
 
 Skills are grouped by the category of project they apply to:
 
